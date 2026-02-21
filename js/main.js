@@ -6,10 +6,10 @@
   'use strict';
 
   // ===== Header scroll effect =====
-  const header = document.getElementById('header');
+  var header = document.getElementById('header');
 
   function handleHeaderScroll() {
-    if (window.scrollY > 10) {
+    if (window.scrollY > 80) {
       header.classList.add('scrolled');
     } else {
       header.classList.remove('scrolled');
@@ -17,10 +17,11 @@
   }
 
   window.addEventListener('scroll', handleHeaderScroll, { passive: true });
+  handleHeaderScroll();
 
   // ===== Hamburger menu =====
-  const hamburger = document.getElementById('hamburger');
-  const mobileNav = document.getElementById('mobileNav');
+  var hamburger = document.getElementById('hamburger');
+  var mobileNav = document.getElementById('mobileNav');
 
   if (hamburger && mobileNav) {
     hamburger.addEventListener('click', function () {
@@ -29,7 +30,6 @@
       document.body.style.overflow = mobileNav.classList.contains('active') ? 'hidden' : '';
     });
 
-    // Close mobile nav on link click
     mobileNav.querySelectorAll('a').forEach(function (link) {
       link.addEventListener('click', function () {
         hamburger.classList.remove('active');
@@ -67,11 +67,9 @@
     tab.addEventListener('click', function () {
       var targetTab = this.getAttribute('data-tab');
 
-      // Update tab active state
       menuTabs.forEach(function (t) { t.classList.remove('active'); });
       this.classList.add('active');
 
-      // Update panel visibility
       menuPanels.forEach(function (panel) {
         panel.classList.remove('active');
       });
@@ -83,39 +81,16 @@
     });
   });
 
-  // ===== Gallery filter =====
-  var filterBtns = document.querySelectorAll('.gallery-filter-btn');
-  var galleryItems = document.querySelectorAll('.gallery-item');
-
-  filterBtns.forEach(function (btn) {
-    btn.addEventListener('click', function () {
-      var filter = this.getAttribute('data-filter');
-
-      // Update button active state
-      filterBtns.forEach(function (b) { b.classList.remove('active'); });
-      this.classList.add('active');
-
-      // Filter gallery items
-      galleryItems.forEach(function (item) {
-        if (filter === 'all' || item.getAttribute('data-category') === filter) {
-          item.classList.remove('hidden');
-        } else {
-          item.classList.add('hidden');
-        }
-      });
-    });
-  });
-
   // ===== Scroll animations =====
   var animElements = document.querySelectorAll('[data-anim]');
 
   function checkAnimations() {
     var windowHeight = window.innerHeight;
-    var triggerPoint = windowHeight * 0.85;
+    var triggerPoint = windowHeight * 0.88;
 
     animElements.forEach(function (el) {
       var rect = el.getBoundingClientRect();
-      if (rect.top < triggerPoint) {
+      if (rect.top < triggerPoint && !el.classList.contains('visible')) {
         var delay = el.getAttribute('data-delay') || 0;
         setTimeout(function () {
           el.classList.add('visible');
@@ -127,27 +102,12 @@
   window.addEventListener('scroll', checkAnimations, { passive: true });
   window.addEventListener('load', checkAnimations);
 
-  // ===== Floating LINE button =====
-  var floatingLine = document.getElementById('floatingLine');
-
-  function handleFloatingBtn() {
-    if (window.scrollY > 600) {
-      floatingLine.classList.add('visible');
-    } else {
-      floatingLine.classList.remove('visible');
-    }
-  }
-
-  if (floatingLine) {
-    window.addEventListener('scroll', handleFloatingBtn, { passive: true });
-  }
-
   // ===== Active nav link on scroll =====
   var sections = document.querySelectorAll('section[id]');
   var navLinks = document.querySelectorAll('.nav-link');
 
   function highlightNavLink() {
-    var scrollPos = window.scrollY + 100;
+    var scrollPos = window.scrollY + 120;
 
     sections.forEach(function (section) {
       var sectionTop = section.offsetTop;
